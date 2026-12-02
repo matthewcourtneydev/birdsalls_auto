@@ -1,0 +1,547 @@
+@use "@/styles/mixins" as *;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  color: var(--color-ink);
+}
+
+.inner {
+  @include container;
+
+  container-type: inline-size;
+
+  padding-block: 40px 56px;
+}
+
+// ========================================
+// Editorial masthead
+// ========================================
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid var(--color-ink);
+
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+// ========================================
+// Hero heading
+// ========================================
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-block: 28px 32px;
+
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8.8cqw, 10rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+
+  @supports (background-clip: text) {
+    background-color: var(--color-ink);
+
+    background-image:
+      linear-gradient(
+        rgba(25, 25, 23, 0.88),
+        rgba(25, 25, 23, 0.88)
+      ),
+      url("/images/textures/ink_grain.png");
+
+    background-size: auto, 500px 500px;
+    background-repeat: repeat;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+  }
+}
+
+.tagline {
+  margin: 16px 0 0;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2.2vw, 1.875rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+// ========================================
+// Editorial grid
+// ========================================
+
+.editorial {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr);
+
+  align-items: stretch;
+  gap: 28px;
+}
+
+// ========================================
+// Primary photograph
+// ========================================
+
+.primaryFigure {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  margin: 0;
+}
+
+.primaryPhoto {
+  position: relative;
+  overflow: hidden;
+
+  flex: 1;
+
+  min-height: 480px;
+
+  background: var(--color-steel);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+
+  filter: saturate(0.85) contrast(1.04);
+}
+
+// ========================================
+// Secondary editorial column
+// ========================================
+
+.secondary {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  min-width: 0;
+}
+
+.secondaryFigure {
+  min-width: 0;
+  margin: 0;
+}
+
+.secondaryPhoto {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  background: var(--color-steel);
+
+  .image {
+    object-position: center 45%;
+  }
+}
+
+// ========================================
+// Photographic captions
+// ========================================
+
+.photoCaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-top: 10px;
+
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  span:last-child {
+    flex-shrink: 0;
+  }
+}
+
+// ========================================
+// Editorial copy
+// ========================================
+
+.content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: 24px 0 32px;
+
+  border-top: 1px solid var(--color-steel);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.contentTitle {
+  margin: 0 0 16px;
+
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+
+  transform: skewX(-8deg);
+  transform-origin: left bottom;
+}
+
+.description {
+  max-width: 560px;
+
+  margin: 0;
+
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.75;
+}
+
+// ========================================
+// Decorative racing stripes
+// ========================================
+
+.stripes {
+  display: flex;
+  align-self: flex-end;
+  gap: 8px;
+
+  height: 24px;
+
+  margin-top: auto;
+  padding-top: 0;
+
+  transform: skewX(-32deg);
+
+  pointer-events: none;
+
+  span {
+    display: block;
+
+    width: 12px;
+    height: 100%;
+
+    background: var(--color-steel);
+    opacity: 0.65;
+  }
+}
+
+.description + .stripes {
+  margin-top: 24px;
+}
+
+// ========================================
+// Editorial signature
+// ========================================
+
+.signature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin-top: 24px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--color-ink);
+}
+
+.owner {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ownerName {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+
+  transform: skewX(-8deg);
+}
+
+.ownerRole {
+  font-family: var(--font-editorial);
+  font-size: 1rem;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.independent {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .inner {
+    padding-block: 32px 48px;
+  }
+
+  .masthead {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .heading {
+    padding-block: 24px 28px;
+  }
+
+  .editorial {
+    gap: 20px;
+  }
+
+  .primaryPhoto {
+    min-height: 420px;
+  }
+
+  .secondary {
+    gap: 20px;
+  }
+
+  .content {
+    padding-block: 20px 16px;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .contentTitle {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+  }
+
+  .description {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+// ========================================
+// Stacked editorial layout
+// ========================================
+
+@media (max-width: 768px) {
+  .inner {
+    padding-block: 28px 40px;
+  }
+
+  .masthead {
+    gap: 16px;
+
+    padding-bottom: 12px;
+
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+
+    span:last-child {
+      text-align: right;
+    }
+  }
+
+  .heading {
+    padding-block: 28px;
+  }
+
+  .title {
+    max-width: 640px;
+
+    font-size: clamp(3rem, 11cqw, 6rem);
+
+    background-size: auto, 300px 300px;
+  }
+
+  .tagline {
+    margin-top: 12px;
+
+    font-size: 1.25rem;
+  }
+
+  .editorial {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .primaryPhoto {
+    flex: none;
+
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .secondary {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    align-items: start;
+    gap: 24px;
+  }
+
+  .secondaryPhoto {
+    aspect-ratio: 4 / 3;
+  }
+
+  .content {
+    padding: 0;
+
+    border-top: 0;
+  }
+
+  .contentTitle {
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+  }
+
+  .signature {
+    margin-top: 28px;
+    padding-top: 16px;
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@include mobile {
+  .masthead {
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 12cqw, 4.5rem);
+  }
+
+  .tagline {
+    font-size: 1.125rem;
+  }
+
+  .primaryPhoto {
+    aspect-ratio: 4 / 5;
+  }
+
+  .secondary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .secondaryPhoto {
+    aspect-ratio: 16 / 9;
+  }
+
+  .photoCaption {
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+  }
+
+  .content {
+    padding-top: 20px;
+
+    border-top: 1px solid var(--color-steel);
+  }
+
+  .contentTitle {
+    font-size: 2.5rem;
+  }
+
+  .stripes {
+    height: 18px;
+
+    span {
+      width: 9px;
+    }
+  }
+
+  .signature {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ownerName {
+    font-size: 1.875rem;
+  }
+
+  .independent {
+    font-size: 0.6875rem;
+    text-align: left;
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (forced-colors: active) {
+  .title {
+    background: none;
+    color: CanvasText;
+  }
+
+  .masthead,
+  .signature,
+  .content {
+    border-color: CanvasText;
+  }
+
+  .stripes {
+    display: none;
+  }
+}

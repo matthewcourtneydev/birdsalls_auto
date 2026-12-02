@@ -1,0 +1,418 @@
+@use "@/styles/mixins" as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+
+  background: rgba(164, 154, 135, 0.08);
+  color: var(--color-ink);
+}
+
+.inner {
+  @include container;
+
+  padding-block: 72px;
+}
+
+// ========================================
+// Section heading
+// ========================================
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-bottom: 40px;
+
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 920px;
+
+  margin: 0 0 12px;
+
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+
+    flex: 1;
+    height: 1px;
+
+    background: var(--color-ink);
+    opacity: 0.6;
+  }
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.5vw, 7rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+
+  @supports (background-clip: text) {
+    background-color: var(--color-ink);
+
+    background-image:
+      linear-gradient(
+        rgba(25, 25, 23, 0.88),
+        rgba(25, 25, 23, 0.88)
+      ),
+      url("/images/textures/ink_grain.png");
+
+    background-size: auto, 500px 500px;
+    background-repeat: repeat;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+  }
+}
+
+.subtitle {
+  margin: 12px 0 0;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+// ========================================
+// Process grid
+// ========================================
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.step {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+
+  padding-inline: 24px;
+
+  text-align: center;
+
+  & + &::before {
+    content: "";
+
+    position: absolute;
+
+    top: 24px;
+    bottom: 0;
+    left: 0;
+
+    width: 1px;
+
+    background: var(--color-steel);
+  }
+}
+
+// ========================================
+// Process illustrations
+// ========================================
+
+.illustration {
+  position: relative;
+
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 4 / 3;
+
+  margin-bottom: 20px;
+}
+
+.image {
+  object-fit: contain;
+  object-position: center;
+}
+
+// ========================================
+// Step headings
+// ========================================
+
+.stepHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+
+  margin-bottom: 12px;
+}
+
+.number {
+  flex-shrink: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+
+  color: var(--color-steel);
+}
+
+.stepTitle {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+}
+
+// ========================================
+// Step descriptions
+// ========================================
+
+.description {
+  max-width: 320px;
+
+  margin: 0;
+
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .inner {
+    padding-block: 56px;
+  }
+
+  .heading {
+    margin-bottom: 32px;
+  }
+
+  .eyebrow {
+    max-width: 80%;
+
+    font-size: 1rem;
+  }
+
+  .step {
+    padding-inline: 16px;
+  }
+
+  .stepHeading {
+    gap: 8px;
+  }
+
+  .number {
+    font-size: 3.5rem;
+  }
+
+  .stepTitle {
+    font-size: 2rem;
+  }
+
+  .description {
+    font-size: 0.9375rem;
+  }
+}
+
+// ========================================
+// Two-column layout
+// ========================================
+
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+
+  .step {
+    padding-inline: 24px;
+
+    &:nth-child(odd)::before {
+      display: none;
+    }
+  }
+
+  .illustration {
+    max-width: 260px;
+  }
+
+  .number {
+    font-size: 4rem;
+  }
+
+  .stepTitle {
+    font-size: 2.75rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}
+
+// ========================================
+// Small tablets
+// ========================================
+
+@media (max-width: 768px) {
+  .inner {
+    padding-block: 48px;
+  }
+
+  .eyebrow {
+    max-width: 100%;
+
+    gap: 12px;
+
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 8vw, 5rem);
+
+    background-size: auto, 300px 300px;
+  }
+
+  .subtitle {
+    max-width: 480px;
+
+    font-size: 1.125rem;
+  }
+
+  .step {
+    padding-inline: 16px;
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@include mobile {
+  .inner {
+    padding-block: 40px;
+  }
+
+  .heading {
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    gap: 8px;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 9vw, 4rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .step {
+    padding: 28px 16px;
+
+    & + & {
+      border-top: 1px solid var(--color-steel);
+    }
+
+    & + &::before {
+      display: none;
+    }
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .illustration {
+    max-width: 260px;
+
+    margin-bottom: 12px;
+  }
+
+  .stepHeading {
+    gap: 12px;
+  }
+
+  .number {
+    font-size: 3.75rem;
+  }
+
+  .stepTitle {
+    font-size: 2.75rem;
+  }
+
+  .description {
+    max-width: 340px;
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (forced-colors: active) {
+  .title {
+    background: none;
+    color: CanvasText;
+  }
+
+  .number {
+    color: CanvasText;
+  }
+
+  .step {
+    border-color: CanvasText;
+
+    &::before {
+      background: CanvasText;
+    }
+  }
+}

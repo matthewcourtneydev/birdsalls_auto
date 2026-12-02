@@ -1,0 +1,434 @@
+@use "@/styles/mixins" as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+
+  background: rgba(164, 154, 135, 0.08);
+  color: var(--color-ink);
+}
+
+.inner {
+  @include container;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+
+  padding-block: 72px;
+}
+
+// ========================================
+// Editorial content
+// ========================================
+
+.content {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  margin: 0 0 16px;
+
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  &::after {
+    content: "";
+
+    flex: 1;
+    height: 1px;
+
+    background: var(--color-ink);
+    opacity: 0.4;
+  }
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.2vw, 6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+  transform-origin: left bottom;
+
+  @supports (background-clip: text) {
+    background-color: var(--color-ink);
+
+    background-image:
+      linear-gradient(
+        rgba(25, 25, 23, 0.88),
+        rgba(25, 25, 23, 0.88)
+      ),
+      url("/images/textures/ink_grain.png");
+
+    background-size: auto, 500px 500px;
+    background-repeat: repeat;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+  }
+}
+
+.tagline {
+  margin: 16px 0 24px;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.description {
+  margin: 0 0 16px;
+
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+// ========================================
+// Educational details
+// ========================================
+
+.details {
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 28px;
+
+  border-top: 1px solid var(--color-steel);
+}
+
+.detail {
+  padding-block: 20px;
+
+  & + & {
+    border-top: 1px solid var(--color-steel);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    text-transform: uppercase;
+
+    transform: skewX(-8deg);
+    transform-origin: left bottom;
+  }
+
+  p {
+    margin: 0;
+
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  a {
+    color: inherit;
+
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+
+    transition: opacity var(--transition-fast);
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+  }
+}
+
+// ========================================
+// Technical illustration
+// ========================================
+
+.figure {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 24px;
+
+  border: 1px solid var(--color-steel);
+}
+
+.figureHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid var(--color-steel);
+
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  span:last-child {
+    flex-shrink: 0;
+  }
+}
+
+.diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  padding-block: 24px;
+}
+
+.image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+// ========================================
+// Figure caption
+// ========================================
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--color-steel);
+
+  text-align: center;
+}
+
+.captionTitle {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.captionNote {
+  font-family: var(--font-editorial);
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .inner {
+    gap: 32px;
+
+    padding-block: 56px;
+  }
+
+  .eyebrow {
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 5.2vw, 4.5rem);
+  }
+
+  .figure {
+    padding: 16px;
+  }
+
+  .figureHeader {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .diagram {
+    padding-block: 16px;
+  }
+}
+
+// ========================================
+// Stacked layout
+// ========================================
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+
+    padding-block: 48px;
+  }
+
+  .content {
+    width: 100%;
+    max-width: 720px;
+
+    margin-inline: auto;
+  }
+
+  .title {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+  }
+
+  .figure {
+    width: 100%;
+    max-width: 720px;
+
+    margin-inline: auto;
+
+    padding: 24px;
+  }
+
+  .figureHeader {
+    font-size: 0.75rem;
+  }
+
+  .diagram {
+    padding-block: 24px;
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@include mobile {
+  .inner {
+    gap: 32px;
+
+    padding-block: 40px;
+  }
+
+  .eyebrow {
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 10vw, 4rem);
+
+    background-size: auto, 300px 300px;
+  }
+
+  .tagline {
+    margin-block: 12px 20px;
+
+    font-size: 1.125rem;
+  }
+
+  .description {
+    line-height: 1.65;
+  }
+
+  .details {
+    margin-top: 24px;
+  }
+
+  .detail {
+    padding-block: 16px;
+
+    h3 {
+      font-size: 1.625rem;
+    }
+  }
+
+  .figure {
+    padding: 12px;
+  }
+
+  .figureHeader {
+    gap: 8px;
+
+    padding-bottom: 12px;
+
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+  }
+
+  .diagram {
+    padding-block: 16px;
+  }
+
+  .caption {
+    padding-top: 12px;
+  }
+
+  .captionTitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .captionNote {
+    font-size: 0.8125rem;
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (forced-colors: active) {
+  .title {
+    background: none;
+    color: CanvasText;
+  }
+
+  .figure,
+  .figureHeader,
+  .caption,
+  .details,
+  .detail {
+    border-color: CanvasText;
+  }
+}

@@ -1,0 +1,317 @@
+@use "@/styles/mixins" as *;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  color: var(--color-ink);
+}
+
+.inner {
+  @include container;
+
+  container-type: inline-size;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-block: 48px 40px;
+
+  border-bottom: 1px solid var(--color-steel);
+
+  text-align: center;
+}
+
+// ========================================
+// Eyebrow
+// ========================================
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 920px;
+
+  margin: 0 0 20px;
+
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: var(--color-steel);
+  }
+}
+
+// ========================================
+// Main heading
+// ========================================
+
+.titleRow {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  padding-inline: 8%;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10.5cqw, 10rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+
+  @supports (background-clip: text) {
+    background-color: var(--color-ink);
+
+    background-image:
+      linear-gradient(
+        rgba(25, 25, 23, 0.88),
+        rgba(25, 25, 23, 0.88)
+      ),
+      url("/images/textures/ink_grain.png");
+
+    background-size: auto, 500px 500px;
+    background-repeat: repeat;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+  }
+}
+
+// ========================================
+// Decorative racing stripes
+// ========================================
+
+.stripes {
+  position: absolute;
+  top: 50%;
+
+  display: flex;
+  align-items: stretch;
+  gap: clamp(4px, 0.6cqw, 10px);
+
+  height: 75%;
+  max-height: 120px;
+
+  transform: translateY(-50%) skewX(-32deg);
+
+  pointer-events: none;
+
+  span {
+    display: block;
+
+    width: clamp(6px, 1cqw, 16px);
+    height: 100%;
+
+    background: var(--color-steel);
+    opacity: 0.45;
+  }
+}
+
+.leftStripes {
+  left: 2%;
+}
+
+.rightStripes {
+  right: 2%;
+}
+
+// ========================================
+// Editorial tagline
+// ========================================
+
+.tagline {
+  margin: 20px 0 0;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.375rem, 2.4cqw, 2rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+// ========================================
+// Supporting description
+// ========================================
+
+.description {
+  max-width: 680px;
+
+  margin: 16px 0 0;
+
+  font-size: clamp(1rem, 1.25cqw, 1.125rem);
+  line-height: 1.7;
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .inner {
+    padding-block: 40px 36px;
+  }
+
+  .eyebrow {
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+  }
+
+  .title {
+    font-size: clamp(3.5rem, 10.5cqw, 8rem);
+  }
+
+  .stripes {
+    max-height: 90px;
+  }
+
+  .tagline {
+    margin-top: 16px;
+  }
+
+  .description {
+    max-width: 600px;
+  }
+}
+
+// ========================================
+// Small tablets
+// ========================================
+
+@media (max-width: 768px) {
+  .inner {
+    padding-block: 36px 32px;
+  }
+
+  .eyebrow {
+    gap: 16px;
+
+    margin-bottom: 20px;
+
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+  }
+
+  .titleRow {
+    padding-inline: 4%;
+  }
+
+  .title {
+    font-size: clamp(3rem, 11cqw, 6rem);
+
+    background-size: auto, 300px 300px;
+  }
+
+  .stripes {
+    display: none;
+  }
+
+  .tagline {
+    font-size: 1.375rem;
+  }
+
+  .description {
+    max-width: 520px;
+
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@include mobile {
+  .inner {
+    padding-block: 32px;
+  }
+
+  .eyebrow {
+    gap: 10px;
+
+    margin-bottom: 16px;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .titleRow {
+    padding-inline: 0;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 12cqw, 4.5rem);
+    line-height: 1;
+  }
+
+  .tagline {
+    margin-top: 12px;
+
+    font-size: 1.25rem;
+  }
+
+  .description {
+    margin-top: 12px;
+
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (forced-colors: active) {
+  .title {
+    background: none;
+    color: CanvasText;
+  }
+
+  .inner {
+    border-color: CanvasText;
+  }
+
+  .eyebrow {
+    &::before,
+    &::after {
+      background: CanvasText;
+    }
+  }
+
+  .stripes {
+    display: none;
+  }
+}

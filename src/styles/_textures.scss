@@ -1,0 +1,48 @@
+// ========================================
+// Cream paper texture
+// ========================================
+
+.texture-cream {
+    background-color: var(--color-cream);
+  
+    background-image:
+      linear-gradient(
+        rgba(243, 239, 230, 0.85),
+        rgba(243, 239, 230, 0.85)
+      ),
+      url("/images/textures/ink_grain.png"),
+      url("/images/textures/paper_grain.png");
+  
+    background-size:
+      auto,
+      600px 600px,
+      700px 700px;
+  
+    background-repeat: repeat;
+  
+    background-blend-mode:
+      normal,
+      multiply,
+      multiply;
+  }
+  
+  // ========================================
+  // Dark printed ink texture
+  // ========================================
+  
+  .texture-dark {
+    background-color: var(--color-ink);
+  
+    background-image:
+      linear-gradient(
+        rgba(25, 25, 23, 0.94),
+        rgba(25, 25, 23, 0.94)
+      ),
+      url("/images/textures/ink_grain.png");
+  
+    background-size:
+      auto,
+      500px 500px;
+  
+    background-repeat: repeat;
+  }

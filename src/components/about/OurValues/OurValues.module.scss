@@ -1,0 +1,411 @@
+@use "@/styles/mixins" as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  color: var(--color-ink);
+}
+
+.inner {
+  @include container;
+
+  container-type: inline-size;
+
+  padding-block: 72px;
+}
+
+// ========================================
+// Section heading
+// ========================================
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-bottom: 48px;
+
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 920px;
+
+  margin: 0 0 16px;
+
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: var(--color-steel);
+  }
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8cqw, 9rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+
+  @supports (background-clip: text) {
+    background-color: var(--color-ink);
+
+    background-image:
+      linear-gradient(
+        rgba(25, 25, 23, 0.88),
+        rgba(25, 25, 23, 0.88)
+      ),
+      url("/images/textures/ink_grain.png");
+
+    background-size: auto, 500px 500px;
+    background-repeat: repeat;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+  }
+}
+
+.tagline {
+  margin: 16px 0 0;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+// ========================================
+// Values grid
+// ========================================
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+
+  padding: 0 clamp(24px, 3vw, 48px) 16px;
+
+  text-align: center;
+
+  & + & {
+    border-left: 1px solid var(--color-steel);
+  }
+}
+
+// ========================================
+// Illustrations
+// ========================================
+
+.illustration {
+  position: relative;
+
+  width: 100%;
+  max-width: 300px;
+  height: clamp(140px, 18vw, 230px);
+
+  margin-bottom: 24px;
+}
+
+.image {
+  object-fit: contain;
+  object-position: center;
+}
+
+// ========================================
+// Value content
+// ========================================
+
+.valueTitle {
+  margin: 0 0 16px;
+
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5cqw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+}
+
+.description {
+  max-width: 360px;
+
+  margin: 0;
+
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.75;
+}
+
+// ========================================
+// Editorial section ending
+// ========================================
+
+.sectionEnd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  max-width: 920px;
+
+  margin: 48px auto 0;
+}
+
+.rule {
+  flex: 1;
+
+  height: 1px;
+
+  background: var(--color-steel);
+}
+
+.stripes {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+
+  height: 20px;
+
+  transform: skewX(-32deg);
+
+  span {
+    display: block;
+
+    width: 10px;
+    height: 100%;
+
+    background: var(--color-steel);
+  }
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .inner {
+    padding-block: 56px;
+  }
+
+  .heading {
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+  }
+
+  .value {
+    padding-inline: 24px;
+  }
+
+  .illustration {
+    height: 180px;
+
+    margin-bottom: 20px;
+  }
+
+  .valueTitle {
+    font-size: clamp(1.75rem, 3.5cqw, 3rem);
+  }
+
+  .description {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .sectionEnd {
+    margin-top: 36px;
+  }
+}
+
+// ========================================
+// Small tablets
+// ========================================
+
+@media (max-width: 768px) {
+  .inner {
+    padding-block: 48px;
+  }
+
+  .eyebrow {
+    gap: 12px;
+
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+  }
+
+  .title {
+    font-size: clamp(3rem, 10cqw, 6rem);
+
+    background-size: auto, 300px 300px;
+  }
+
+  .tagline {
+    max-width: 480px;
+
+    margin-top: 12px;
+
+    font-size: 1.25rem;
+  }
+
+  .value {
+    padding-inline: 16px;
+  }
+
+  .illustration {
+    height: 140px;
+  }
+
+  .valueTitle {
+    font-size: clamp(1.5rem, 3.8cqw, 2.5rem);
+  }
+
+  .description {
+    font-size: 0.9375rem;
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@media (max-width: 600px) {
+  .inner {
+    padding-block: 40px;
+  }
+
+  .heading {
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    gap: 8px;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 11cqw, 4.5rem);
+  }
+
+  .tagline {
+    font-size: 1.125rem;
+  }
+
+  .values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .value {
+    padding: 28px 16px;
+
+    & + & {
+      border-left: 0;
+      border-top: 1px solid var(--color-steel);
+    }
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .illustration {
+    max-width: 220px;
+    height: 160px;
+
+    margin-bottom: 20px;
+  }
+
+  .valueTitle {
+    margin-bottom: 12px;
+
+    font-size: 2.75rem;
+  }
+
+  .description {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .sectionEnd {
+    gap: 16px;
+
+    margin-top: 32px;
+  }
+
+  .stripes {
+    gap: 5px;
+
+    height: 16px;
+
+    span {
+      width: 8px;
+    }
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (forced-colors: active) {
+  .title {
+    background: none;
+    color: CanvasText;
+  }
+
+  .value {
+    border-color: CanvasText;
+  }
+
+  .sectionEnd {
+    display: none;
+  }
+}

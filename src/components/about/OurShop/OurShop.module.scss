@@ -1,0 +1,471 @@
+@use "@/styles/mixins" as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: var(--color-ink);
+  color: var(--color-cream);
+
+  &::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    background-image: url("/images/textures/ink_grain.png");
+    background-size: 500px 500px;
+    background-repeat: repeat;
+
+    opacity: 0.06;
+
+    pointer-events: none;
+  }
+}
+
+.inner {
+  @include container;
+
+  container-type: inline-size;
+
+  padding-block: 72px;
+}
+
+// ========================================
+// Section heading
+// ========================================
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-bottom: 36px;
+
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 920px;
+
+  margin: 0 0 16px;
+
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: var(--color-steel);
+    opacity: 0.65;
+  }
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8cqw, 9rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+
+  color: var(--color-cream);
+}
+
+.tagline {
+  margin: 16px 0 0;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+// ========================================
+// Shop photography
+// ========================================
+
+.figure {
+  margin: 0;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  aspect-ratio: 21 / 9;
+
+  background: var(--color-steel);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center 50%;
+
+  filter: saturate(0.8) contrast(1.05);
+}
+
+// ========================================
+// Editorial caption layout
+// ========================================
+
+.details {
+  position: relative;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.65fr)
+    minmax(0, 1fr);
+
+  align-items: start;
+  gap: clamp(32px, 5vw, 80px);
+
+  padding-inline: 32px;
+}
+
+// ========================================
+// Reopening date placard
+// ========================================
+
+.dateCard {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  margin-top: -56px;
+  padding: 24px 28px;
+
+  background: var(--color-cream);
+  color: var(--color-ink);
+
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dateLabel {
+  margin-bottom: 8px;
+
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.date {
+  display: block;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.5cqw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+  transform-origin: left bottom;
+}
+
+// ========================================
+// Placard racing stripes
+// ========================================
+
+.dateStripes {
+  display: flex;
+  gap: 6px;
+
+  height: 18px;
+
+  margin-top: 16px;
+
+  transform: skewX(-32deg);
+
+  pointer-events: none;
+
+  span {
+    display: block;
+
+    width: 10px;
+    height: 100%;
+
+    background: var(--color-steel);
+  }
+}
+
+// ========================================
+// Supporting copy
+// ========================================
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding-top: 28px;
+
+  p {
+    margin: 0;
+
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.75;
+  }
+}
+
+// ========================================
+// Editorial footer
+// ========================================
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin-top: 36px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--color-steel);
+
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .inner {
+    padding-block: 56px;
+  }
+
+  .heading {
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+  }
+
+  .details {
+    gap: 32px;
+
+    padding-inline: 24px;
+  }
+
+  .dateCard {
+    margin-top: -40px;
+    padding: 20px 24px;
+  }
+
+  .dateLabel {
+    font-size: 0.75rem;
+  }
+
+  .content {
+    padding-top: 24px;
+
+    p {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+  }
+
+  .footer {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+// ========================================
+// Small tablets
+// ========================================
+
+@media (max-width: 768px) {
+  .inner {
+    padding-block: 48px;
+  }
+
+  .eyebrow {
+    gap: 12px;
+
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+  }
+
+  .title {
+    max-width: 640px;
+
+    font-size: clamp(3rem, 10cqw, 6rem);
+  }
+
+  .tagline {
+    max-width: 480px;
+
+    margin-top: 12px;
+
+    font-size: 1.25rem;
+  }
+
+  .photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
+    padding-inline: 20px;
+  }
+
+  .dateCard {
+    width: fit-content;
+
+    margin-top: -32px;
+    padding: 20px 24px;
+  }
+
+  .date {
+    font-size: clamp(3rem, 8cqw, 4.5rem);
+  }
+
+  .content {
+    padding-top: 0;
+  }
+
+  .footer {
+    margin-top: 28px;
+    padding-top: 16px;
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@include mobile {
+  .inner {
+    padding-block: 40px;
+  }
+
+  .heading {
+    margin-bottom: 24px;
+  }
+
+  .eyebrow {
+    gap: 8px;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 11cqw, 4.5rem);
+  }
+
+  .tagline {
+    font-size: 1.125rem;
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .details {
+    gap: 24px;
+
+    padding-inline: 12px;
+  }
+
+  .dateCard {
+    margin-top: -24px;
+    padding: 16px 20px;
+  }
+
+  .dateLabel {
+    margin-bottom: 6px;
+
+    font-size: 0.6875rem;
+  }
+
+  .date {
+    font-size: 3rem;
+  }
+
+  .dateStripes {
+    gap: 5px;
+
+    height: 14px;
+
+    margin-top: 12px;
+
+    span {
+      width: 8px;
+    }
+  }
+
+  .content {
+    gap: 14px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (forced-colors: active) {
+  .section::before {
+    display: none;
+  }
+
+  .dateCard {
+    border: 1px solid CanvasText;
+  }
+
+  .dateStripes {
+    display: none;
+  }
+
+  .footer {
+    border-color: CanvasText;
+  }
+}

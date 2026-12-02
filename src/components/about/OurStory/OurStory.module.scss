@@ -1,0 +1,492 @@
+@use "@/styles/mixins" as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+
+  background: rgba(164, 154, 135, 0.08);
+  color: var(--color-ink);
+}
+
+.inner {
+  @include container;
+
+  padding-block: 72px;
+}
+
+// ========================================
+// Editorial section header
+// ========================================
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  margin-bottom: 32px;
+
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.headerRule {
+  flex: 1;
+
+  height: 1px;
+
+  background: var(--color-steel);
+}
+
+// ========================================
+// Section layout
+// ========================================
+
+.layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0.95fr);
+
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+}
+
+// ========================================
+// Photographic composition
+// ========================================
+
+.photography {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+
+  padding-right: 24px;
+  padding-bottom: 100px;
+}
+
+.primaryFigure {
+  width: 100%;
+
+  margin: 0;
+}
+
+.primaryPhoto {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  aspect-ratio: 5 / 4;
+
+  background: var(--color-steel);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+
+  filter: saturate(0.85) contrast(1.04);
+}
+
+.primaryCaption {
+  max-width: 35%;
+
+  padding-top: 12px;
+
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+// ========================================
+// Overlapping photographic print
+// ========================================
+
+.insetFigure {
+  position: absolute;
+  z-index: 2;
+
+  right: 0;
+  bottom: 0;
+
+  width: 60%;
+
+  margin: 0;
+  padding: 10px 10px 0;
+
+  background: var(--color-cream);
+
+  border: 1px solid var(--color-steel);
+
+  box-shadow: 4px 6px 12px rgba(25, 25, 23, 0.12);
+
+  transform: rotate(2deg);
+  transform-origin: center;
+}
+
+.insetPhoto {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  background: var(--color-steel);
+}
+
+.insetCaption {
+  padding: 12px 4px;
+
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+// ========================================
+// Editorial content
+// ========================================
+
+.content {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.2vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+  transform-origin: left bottom;
+
+  @supports (background-clip: text) {
+    background-color: var(--color-ink);
+
+    background-image:
+      linear-gradient(
+        rgba(25, 25, 23, 0.88),
+        rgba(25, 25, 23, 0.88)
+      ),
+      url("/images/textures/ink_grain.png");
+
+    background-size: auto, 500px 500px;
+    background-repeat: repeat;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+  }
+}
+
+.tagline {
+  margin: 20px 0 24px;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  p {
+    margin: 0;
+
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.75;
+  }
+}
+
+// ========================================
+// Closing editorial statement
+// ========================================
+
+.statement {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin-top: 28px;
+  padding-top: 24px;
+
+  border-top: 1px solid var(--color-steel);
+
+  p {
+    margin: 0;
+
+    font-family: var(--font-editorial);
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.45;
+  }
+}
+
+// ========================================
+// Decorative racing stripes
+// ========================================
+
+.stripes {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+
+  height: 24px;
+
+  transform: skewX(-32deg);
+
+  pointer-events: none;
+
+  span {
+    display: block;
+
+    width: 12px;
+    height: 100%;
+
+    background: var(--color-steel);
+    opacity: 0.65;
+  }
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .inner {
+    padding-block: 56px;
+  }
+
+  .sectionHeader {
+    gap: 20px;
+
+    margin-bottom: 28px;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+  }
+
+  .layout {
+    gap: 40px;
+  }
+
+  .photography {
+    padding-right: 16px;
+    padding-bottom: 80px;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 5.8vw, 5rem);
+  }
+
+  .tagline {
+    margin-block: 16px 20px;
+  }
+
+  .copy {
+    p {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+  }
+
+  .insetFigure {
+    padding: 8px 8px 0;
+  }
+
+  .insetCaption {
+    padding: 10px 4px;
+
+    font-size: 0.625rem;
+  }
+}
+
+// ========================================
+// Stacked layout
+// ========================================
+
+@media (max-width: 900px) {
+  .inner {
+    padding-block: 48px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .photography {
+    width: 100%;
+    max-width: 720px;
+
+    margin-inline: auto;
+    padding-right: 24px;
+    padding-bottom: 100px;
+  }
+
+  .primaryPhoto {
+    aspect-ratio: 5 / 3;
+  }
+
+  .insetFigure {
+    width: 52%;
+  }
+
+  .content {
+    width: 100%;
+    max-width: 720px;
+
+    margin-inline: auto;
+  }
+
+  .title {
+    font-size: clamp(3.5rem, 9vw, 6rem);
+
+    background-size: auto, 300px 300px;
+  }
+
+  .tagline {
+    font-size: 1.375rem;
+  }
+
+  .copy {
+    p {
+      line-height: 1.75;
+    }
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@include mobile {
+  .inner {
+    padding-block: 40px;
+  }
+
+  .sectionHeader {
+    gap: 12px;
+
+    margin-bottom: 24px;
+
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+
+  .layout {
+    gap: 32px;
+  }
+
+  .photography {
+    padding-right: 12px;
+    padding-bottom: 64px;
+  }
+
+  .primaryPhoto {
+    aspect-ratio: 4 / 3;
+  }
+
+  .primaryCaption {
+    max-width: 35%;
+
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+  }
+
+  .insetFigure {
+    width: 60%;
+
+    padding: 6px 6px 0;
+  }
+
+  .insetCaption {
+    padding: 8px 2px;
+
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 11vw, 4.5rem);
+  }
+
+  .tagline {
+    margin-block: 12px 20px;
+
+    font-size: 1.125rem;
+  }
+
+  .copy {
+    gap: 14px;
+
+    p {
+      line-height: 1.65;
+    }
+  }
+
+  .statement {
+    gap: 16px;
+
+    margin-top: 24px;
+    padding-top: 20px;
+
+    p {
+      font-size: 1.125rem;
+    }
+  }
+
+  .stripes {
+    gap: 5px;
+
+    height: 18px;
+
+    span {
+      width: 8px;
+    }
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (forced-colors: active) {
+  .title {
+    background: none;
+    color: CanvasText;
+  }
+
+  .headerRule {
+    background: CanvasText;
+  }
+
+  .insetFigure,
+  .statement {
+    border-color: CanvasText;
+  }
+
+  .stripes {
+    display: none;
+  }
+}

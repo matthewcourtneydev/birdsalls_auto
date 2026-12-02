@@ -1,0 +1,275 @@
+@use "@/styles/mixins" as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: var(--color-ink);
+  color: var(--color-cream);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url("/images/textures/ink_grain.png");
+    background-size: 500px 500px;
+    background-repeat: repeat;
+
+    mix-blend-mode: soft-light;
+    opacity: 0.12;
+
+    pointer-events: none;
+  }
+}
+
+.inner {
+  @include container;
+
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-block: 56px 64px;
+
+  text-align: center;
+}
+
+// ========================================
+// Heading
+// ========================================
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 640px;
+
+  margin-bottom: 16px;
+
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+
+    flex: 1;
+    height: 1px;
+
+    background: var(--color-steel);
+    opacity: 0.6;
+  }
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.5vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+}
+
+.tagline {
+  margin: 16px 0 0;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2.2vw, 1.875rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.description {
+  max-width: 640px;
+  margin: 12px 0 0;
+
+  font-size: 1rem;
+  line-height: 1.6;
+
+  opacity: 0.85;
+}
+
+// ========================================
+// Decorative racing stripes
+// ========================================
+
+.stripes {
+  position: absolute;
+  z-index: 0;
+
+  top: -10%;
+
+  display: flex;
+  gap: 14px;
+
+  height: 120%;
+
+  transform: skewX(-32deg);
+
+  pointer-events: none;
+
+  span {
+    display: block;
+
+    width: clamp(24px, 4vw, 64px);
+    height: 100%;
+
+    background: var(--color-steel);
+    opacity: 0.15;
+  }
+}
+
+.stripesLeft {
+  left: 2%;
+}
+
+.stripesRight {
+  right: 2%;
+}
+
+// ========================================
+// Estimate CTA
+// ========================================
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 28px;
+  padding: 14px 36px;
+
+  background: var(--color-cream);
+  color: var(--color-ink);
+  border: 1px solid var(--color-cream);
+
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+
+  &:hover,
+  &:focus-visible {
+    background: transparent;
+    color: var(--color-cream);
+  }
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .inner {
+    padding-block: 48px 56px;
+  }
+
+  .eyebrow {
+    max-width: 480px;
+    font-size: 1rem;
+  }
+
+  .stripes {
+    gap: 10px;
+
+    span {
+      opacity: 0.1;
+    }
+  }
+
+  .stripesLeft {
+    left: -3%;
+  }
+
+  .stripesRight {
+    right: -3%;
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@include mobile {
+  .inner {
+    padding-block: 40px 48px;
+  }
+
+  .eyebrow {
+    gap: 12px;
+
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 10vw, 4rem);
+  }
+
+  .tagline {
+    font-size: 1.25rem;
+  }
+
+  .description {
+    max-width: 340px;
+  }
+
+  .stripes {
+    gap: 8px;
+
+    span {
+      width: 24px;
+      opacity: 0.08;
+    }
+  }
+
+  .stripesLeft {
+    left: -12%;
+  }
+
+  .stripesRight {
+    right: -12%;
+  }
+
+  .cta {
+    margin-top: 24px;
+    padding: 12px 28px;
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .stripes {
+    display: none;
+  }
+}

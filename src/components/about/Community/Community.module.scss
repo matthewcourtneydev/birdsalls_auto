@@ -1,0 +1,617 @@
+@use "@/styles/mixins" as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: rgba(164, 154, 135, 0.08);
+  color: var(--color-ink);
+}
+
+.inner {
+  @include container;
+
+  container-type: inline-size;
+
+  padding-block: 72px;
+}
+
+// ========================================
+// Section heading
+// ========================================
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-bottom: 36px;
+
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 920px;
+
+  margin: 0 0 16px;
+
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: var(--color-steel);
+  }
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8cqw, 9rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+
+  @supports (background-clip: text) {
+    background-color: var(--color-ink);
+
+    background-image:
+      linear-gradient(
+        rgba(25, 25, 23, 0.88),
+        rgba(25, 25, 23, 0.88)
+      ),
+      url("/images/textures/ink_grain.png");
+
+    background-size: auto, 500px 500px;
+    background-repeat: repeat;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+  }
+}
+
+.tagline {
+  margin: 16px 0 0;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+// ========================================
+// Panoramic hometown photograph
+// ========================================
+
+.hometown {
+  margin: 0;
+}
+
+.hometownPhoto {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  aspect-ratio: 3 / 1;
+
+  background: var(--color-steel);
+
+  .image {
+    object-position: center 70%;
+  }
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+
+  filter: saturate(0.85) contrast(1.04);
+}
+
+.photoCaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-block: 12px;
+
+  border-bottom: 1px solid var(--color-steel);
+
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  span:last-child {
+    text-align: right;
+  }
+}
+
+// ========================================
+// Editorial introduction
+// ========================================
+
+.introduction {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+
+  padding-block: 48px;
+}
+
+.statement {
+  min-width: 0;
+}
+
+.statementTitle {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5.5cqw, 6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+  transform-origin: left bottom;
+}
+
+.stripes {
+  display: flex;
+  gap: 8px;
+
+  width: fit-content;
+  height: 24px;
+
+  margin-top: 24px;
+
+  transform: skewX(-32deg);
+
+  pointer-events: none;
+
+  span {
+    display: block;
+
+    width: 12px;
+    height: 100%;
+
+    background: var(--color-steel);
+    opacity: 0.65;
+  }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  p {
+    margin: 0;
+
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.75;
+  }
+}
+
+// ========================================
+// Community photography grid
+// ========================================
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+  gap: 24px;
+
+  padding-top: 28px;
+
+  border-top: 1px solid var(--color-steel);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+
+  container-type: inline-size;
+
+  min-width: 0;
+  margin: 0;
+}
+
+// ========================================
+// Community photographs
+// ========================================
+
+.galleryPhoto {
+  position: relative;
+  overflow: hidden;
+
+  flex-shrink: 0;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  background: var(--color-steel);
+
+  .image {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+// Little League
+
+.figure:nth-child(1) {
+  .galleryPhoto .image {
+    object-position: center;
+  }
+}
+
+// Ribbon-cutting ceremony
+
+.figure:nth-child(2) {
+  .galleryPhoto .image {
+    object-position: center 55%;
+  }
+}
+
+// Theater sponsorship
+
+.figure:nth-child(3) {
+  .galleryPhoto .image {
+    object-position: center;
+  }
+}
+
+// ========================================
+// Editorial photographic captions
+// ========================================
+
+.galleryCaption {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  flex: 1;
+  gap: 10px;
+
+  padding-block: 16px;
+
+  border-bottom: 1px solid var(--color-steel);
+}
+
+.captionLabel {
+  display: flex;
+  align-items: flex-start;
+
+  min-height: 2.8em;
+
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.captionTitle {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 8.5cqw, 3rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+
+  transform: skewX(-8deg);
+  transform-origin: left bottom;
+
+  span {
+    display: block;
+  }
+}
+
+// ========================================
+// Closing statement
+// ========================================
+
+.closing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  max-width: 920px;
+
+  margin: 40px auto 0;
+
+  p {
+    margin: 0;
+
+    font-family: var(--font-editorial);
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.4;
+    text-align: center;
+  }
+}
+
+.closingRule {
+  flex: 1;
+
+  height: 1px;
+
+  background: var(--color-steel);
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .inner {
+    padding-block: 56px;
+  }
+
+  .heading {
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hometownPhoto {
+    aspect-ratio: 5 / 2;
+  }
+
+  .introduction {
+    gap: 40px;
+
+    padding-block: 36px;
+  }
+
+  .copy {
+    p {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+  }
+
+  .gallery {
+    gap: 20px;
+  }
+
+  .captionLabel {
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+  }
+
+  .closing {
+    margin-top: 32px;
+  }
+}
+
+// ========================================
+// Small tablets
+// ========================================
+
+@media (max-width: 900px) {
+  .inner {
+    padding-block: 48px;
+  }
+
+  .eyebrow {
+    gap: 12px;
+
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+  }
+
+  .title {
+    font-size: clamp(3rem, 10cqw, 6rem);
+
+    background-size: auto, 300px 300px;
+  }
+
+  .tagline {
+    margin-top: 12px;
+
+    font-size: 1.25rem;
+  }
+
+  .hometownPhoto {
+    aspect-ratio: 16 / 9;
+  }
+
+  .introduction {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .statementTitle {
+    font-size: clamp(3rem, 8cqw, 5rem);
+  }
+
+  .stripes {
+    height: 18px;
+
+    margin-top: 16px;
+
+    span {
+      width: 9px;
+    }
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .galleryCaption {
+    gap: 8px;
+
+    padding-block: 12px;
+  }
+
+  .captionLabel {
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+  }
+
+  .captionTitle {
+    font-size: clamp(1rem, 8.5cqw, 2.5rem);
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@media (max-width: 600px) {
+  .inner {
+    padding-block: 40px;
+  }
+
+  .heading {
+    margin-bottom: 24px;
+  }
+
+  .eyebrow {
+    gap: 8px;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 11cqw, 4.5rem);
+  }
+
+  .tagline {
+    font-size: 1.125rem;
+  }
+
+  .hometownPhoto {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photoCaption {
+    gap: 12px;
+
+    padding-block: 10px;
+
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+  }
+
+  .introduction {
+    gap: 24px;
+
+    padding-block: 28px;
+  }
+
+  .statementTitle {
+    font-size: clamp(2.75rem, 10cqw, 4rem);
+  }
+
+  .copy {
+    gap: 14px;
+  }
+
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+
+    padding-top: 24px;
+  }
+
+  .galleryPhoto {
+    aspect-ratio: 4 / 3;
+  }
+
+  .galleryCaption {
+    gap: 8px;
+
+    padding-block: 14px 16px;
+  }
+
+  .captionLabel {
+    min-height: 0;
+
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .captionTitle {
+    font-size: clamp(1.75rem, 8.5cqw, 2.75rem);
+  }
+
+  .closing {
+    gap: 12px;
+
+    margin-top: 28px;
+
+    p {
+      font-size: 1.125rem;
+    }
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (forced-colors: active) {
+  .title {
+    background: none;
+    color: CanvasText;
+  }
+
+  .photoCaption,
+  .gallery,
+  .galleryCaption {
+    border-color: CanvasText;
+  }
+
+  .closingRule {
+    background: CanvasText;
+  }
+
+  .stripes {
+    display: none;
+  }
+}

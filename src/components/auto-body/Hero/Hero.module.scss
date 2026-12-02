@@ -1,0 +1,420 @@
+@use "@/styles/mixins" as *;
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  
+    color: var(--color-ink);
+  }
+
+.inner {
+  @include container;
+
+  position: relative;
+  container-type: inline-size;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-block: 40px 56px;
+}
+
+// ========================================
+// Heading
+// ========================================
+
+.heading {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 920px;
+
+  margin: 0 0 12px;
+
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+
+    background: var(--color-ink);
+    opacity: 0.6;
+  }
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12cqw, 11rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+
+  color: var(--color-ink);
+
+  @supports (background-clip: text) {
+    background-color: var(--color-ink);
+
+    background-image:
+      linear-gradient(
+        rgba(25, 25, 23, 0.88),
+        rgba(25, 25, 23, 0.88)
+      ),
+      url("/images/textures/ink_grain.png");
+
+    background-size: auto, 500px 500px;
+    background-repeat: repeat;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+.tagline {
+  margin: 12px 0 0;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2.2vw, 1.875rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+// ========================================
+// Vehicle composition
+// ========================================
+
+.visual {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 1100px;
+
+  margin-top: 8px;
+}
+
+.vehicle {
+  position: relative;
+  z-index: 2;
+
+  width: min(100%, 620px);
+  aspect-ratio: 3 / 2;
+}
+
+.truck {
+  object-fit: contain;
+  object-position: center;
+
+  pointer-events: none;
+}
+
+// ========================================
+// Decorative racing stripes
+// ========================================
+
+.stripes {
+  position: absolute;
+  z-index: 0;
+
+  top: 25%;
+
+  display: flex;
+  gap: 12px;
+
+  height: 62%;
+
+  transform: skewX(-32deg);
+
+  pointer-events: none;
+
+  span {
+    display: block;
+
+    width: clamp(24px, 3.5vw, 54px);
+    height: 100%;
+
+    background: var(--color-steel);
+    opacity: 0.45;
+  }
+}
+
+.stripesLeft {
+  left: 19%;
+}
+
+.stripesRight {
+  right: 19%;
+}
+
+// ========================================
+// Service introduction
+// ========================================
+
+.description {
+  width: 100%;
+  max-width: 860px;
+
+  margin: 8px auto 32px;
+
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  text-align: center;
+}
+
+// ========================================
+// Service benefits
+// ========================================
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  width: 100%;
+
+  margin: 0;
+  padding: 28px 0 0;
+
+  border-top: 1px solid var(--color-steel);
+
+  list-style: none;
+}
+
+.benefit {
+  padding-inline: 40px;
+
+  text-align: center;
+
+  & + & {
+    border-left: 1px solid var(--color-steel);
+  }
+}
+
+.benefitTitle {
+  margin: 0 0 10px;
+
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+
+  transform: skewX(-8deg);
+}
+
+.benefitDescription {
+  max-width: 340px;
+
+  margin: 0 auto;
+
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .inner {
+    padding-block: 32px 48px;
+  }
+
+  .eyebrow {
+    max-width: 80%;
+    font-size: 1rem;
+  }
+
+  .vehicle {
+    width: 58%;
+  }
+
+  .stripesLeft {
+    left: 14%;
+  }
+
+  .stripesRight {
+    right: 14%;
+  }
+
+  .benefit {
+    padding-inline: 24px;
+  }
+
+  .benefitDescription {
+    font-size: 0.9375rem;
+  }
+}
+
+// ========================================
+// Small tablets and mobile
+// ========================================
+
+@media (max-width: 768px) {
+  .inner {
+    padding-block: 32px 40px;
+  }
+
+  .eyebrow {
+    max-width: 100%;
+
+    gap: 12px;
+
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+  }
+
+  .title {
+    font-size: 12cqw;
+
+    background-size: auto, 300px 300px;
+  }
+
+  .tagline {
+    max-width: 480px;
+    font-size: 1.25rem;
+  }
+
+  .visual {
+    margin-top: 16px;
+  }
+
+  .vehicle {
+    width: 78%;
+  }
+
+  .stripes {
+    top: 28%;
+    height: 58%;
+    gap: 8px;
+
+    span {
+      width: 24px;
+    }
+  }
+
+  .stripesLeft {
+    left: 9%;
+  }
+
+  .stripesRight {
+    right: 9%;
+  }
+
+  .description {
+    margin-top: 16px;
+    margin-bottom: 24px;
+  }
+
+  .benefits {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+
+  .benefit {
+    padding: 24px 16px;
+
+    & + & {
+      border-left: 0;
+      border-top: 1px solid var(--color-steel);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .benefitTitle {
+    font-size: 1.875rem;
+  }
+
+  .benefitDescription {
+    max-width: 440px;
+    font-size: 1rem;
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@include mobile {
+  .eyebrow {
+    gap: 8px;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .tagline {
+    font-size: 1.125rem;
+  }
+
+  .vehicle {
+    width: 88%;
+  }
+
+  .stripes {
+    gap: 6px;
+
+    span {
+      width: 18px;
+    }
+  }
+
+  .stripesLeft {
+    left: 7%;
+  }
+
+  .stripesRight {
+    right: 7%;
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (forced-colors: active) {
+  .title {
+    background: none;
+    color: CanvasText;
+  }
+
+  .stripes {
+    display: none;
+  }
+}

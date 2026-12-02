@@ -1,0 +1,39 @@
+:root {
+  // Brand colors
+  --color-ink: #191917;
+  --color-charcoal: #353530;
+  --color-steel: #a49e91;
+  --color-canvas: #e5dfd2;
+  --color-cream: #f5f1e8;
+
+  // Semantic colors
+  --color-background: var(--color-cream);
+  --color-text: var(--color-ink);
+  --color-border: var(--color-steel);
+
+  // Typography
+  --font-display: var(--font-anton), sans-serif;
+  --font-heading: var(--font-barlow-condensed), sans-serif;
+  --font-body: var(--font-barlow), sans-serif;
+  --font-editorial: var(--font-source-serif), serif;
+
+  // Layout
+  --container-width: 1480px;
+  --container-gutter: 3rem;
+  --header-height: 88px;
+
+  // Section spacing
+  --section-spacing: 112px;
+  --section-spacing-sm: 64px;
+
+  // Transitions
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 450ms ease;
+}
+
+// Breakpoints
+$breakpoint-mobile: 640px;
+$breakpoint-tablet: 1024px;
+$breakpoint-desktop: 1280px;
+$breakpoint-wide: 1600px;

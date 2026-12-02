@@ -1,0 +1,281 @@
+@use "@/styles/mixins" as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: var(--color-cream);
+  color: var(--color-ink);
+
+  padding-block: 72px;
+
+  // Paper texture
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url("/images/textures/paper_grain.png");
+    background-size: 700px 700px;
+    background-repeat: repeat;
+
+    mix-blend-mode: multiply;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  // Printed grain
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url("/images/textures/ink_grain.png");
+    background-size: 500px 500px;
+    background-repeat: repeat;
+
+    mix-blend-mode: multiply;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+}
+
+.inner {
+  @include container;
+
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+// ========================================
+// Shop photography
+// ========================================
+
+.visual {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  aspect-ratio: 2 / 1;
+
+  background: var(--color-ink);
+
+  clip-path: polygon(
+    9% 0,
+    100% 0,
+    91% 100%,
+    0 100%
+  );
+}
+
+.image {
+  object-fit: cover;
+  object-position: center 42%;
+
+  filter:
+    grayscale(1)
+    sepia(0.22)
+    contrast(1.08)
+    brightness(0.95);
+}
+
+// ========================================
+// Supporting content
+// ========================================
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+// ========================================
+// Eyebrow
+// ========================================
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  width: 100%;
+
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  &::after {
+    content: "";
+
+    flex: 1;
+    height: 1px;
+
+    background: var(--color-ink);
+    opacity: 0.5;
+  }
+}
+
+// ========================================
+// Headline
+// ========================================
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 3.6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+
+  transform: skewX(-10deg);
+  transform-origin: left center;
+}
+
+// ========================================
+// Description
+// ========================================
+
+.description {
+  margin: 0;
+  max-width: 560px;
+
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+// ========================================
+// Our Story CTA
+// ========================================
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 36px;
+
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border: 1px solid var(--color-ink);
+
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+
+  &:hover,
+  &:focus-visible {
+    background: transparent;
+    color: var(--color-ink);
+  }
+}
+
+// ========================================
+// Tablet
+// ========================================
+
+@include tablet {
+  .section {
+    padding-block: 56px;
+  }
+
+  .inner {
+    gap: 32px;
+  }
+
+  .visual {
+    aspect-ratio: 4 / 3;
+  }
+
+  .content {
+    gap: 16px;
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}
+
+// ========================================
+// Small tablets and mobile
+// ========================================
+
+@media (max-width: 768px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .visual {
+    aspect-ratio: 16 / 9;
+
+    clip-path: polygon(
+      6% 0,
+      100% 0,
+      94% 100%,
+      0 100%
+    );
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 7vw, 3.75rem);
+  }
+
+  .description {
+    max-width: 100%;
+  }
+}
+
+// ========================================
+// Mobile
+// ========================================
+
+@include mobile {
+  .section {
+    padding-block: 40px;
+  }
+
+  .inner {
+    gap: 24px;
+  }
+
+  .eyebrow {
+    font-size: 0.875rem;
+  }
+
+  .content {
+    gap: 16px;
+  }
+
+  .cta {
+    padding: 12px 28px;
+  }
+}
+
+// ========================================
+// Accessibility
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    transition: none;
+  }
+}

@@ -1,0 +1,48 @@
+@use "variables" as *;
+
+@mixin container {
+  width: min(
+    100% - var(--container-gutter),
+    var(--container-width)
+  );
+  margin-inline: auto;
+}
+
+@mixin section-spacing {
+  padding-block: var(--section-spacing);
+}
+
+@mixin tablet {
+  @media (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin paper-background($background: var(--color-cream)) {
+    position: relative;
+    isolation: isolate;
+  
+    background-color: $background;
+  
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+  
+      background-image: url("/images/textures/ink_grain.png");
+      background-size: 500px 500px;
+      background-repeat: repeat;
+  
+      mix-blend-mode: multiply;
+      opacity: 0.08;
+  
+      pointer-events: none;
+    }
+  }

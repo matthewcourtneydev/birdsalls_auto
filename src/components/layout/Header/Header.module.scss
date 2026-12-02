@@ -1,0 +1,204 @@
+@use "@/styles/mixins" as *;
+
+.header {
+  position: relative;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.inner {
+  @include container;
+
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+// Logo
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logoImage {
+  width: auto;
+  height: 68px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+// Desktop navigation
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 0.8vw, 1rem);
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+// Shared navigation typography
+.link,
+.cta,
+.menuToggle {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// Navigation links
+.link {
+  position: relative;
+  display: block;
+  padding: 12px 16px;
+  color: var(--color-cream);
+
+  transition: color var(--transition-fast);
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 16px;
+    right: 16px;
+    height: 2px;
+    background: currentColor;
+
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition-base);
+  }
+
+  &:hover,
+  &:focus-visible,
+  &.active {
+    color: var(--color-steel);
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+// Estimate CTA
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--color-cream);
+  padding: 14px 24px;
+
+  transition: background var(--transition-fast), color var(--transition-fast);
+
+  &:hover {
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+}
+
+// Mobile menu toggle
+.menuToggle {
+  display: none;
+
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  padding: 10px 20px;
+
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+
+  &:hover {
+    color: var(--color-steel);
+  }
+}
+
+// Responsive navigation
+@media (max-width: 1200px) {
+  .menuToggle {
+    display: block;
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    background: var(--color-ink);
+    padding: 24px;
+    border-top: 1px solid var(--color-charcoal);
+
+    &.open {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .link {
+    padding: 16px;
+    width: fit-content;
+
+    &::after {
+      bottom: 8px;
+    }
+  }
+
+  .cta {
+    margin-top: 12px;
+  }
+}
+
+// Tablet
+@include tablet {
+  .logoImage {
+    width: auto;
+    height: 50px;
+  }
+}
+
+@include mobile {
+    .logoImage {
+      height: 45px;
+    }
+  
+    .inner {
+      gap: 1rem;
+    }
+  
+    .navigation {
+      padding: 20px 16px;
+    }
+  }
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .link::after,
+  .cta,
+  .menuToggle {
+    transition: none;
+  }
+}
